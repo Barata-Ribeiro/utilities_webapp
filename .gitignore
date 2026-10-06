@@ -1,5 +1,5 @@
-# Created by https://www.toptal.com/developers/gitignore/api/visualstudiocode,node,react
-# Edit at https://www.toptal.com/developers/gitignore?templates=visualstudiocode,node,react
+# Created by https://www.toptal.com/developers/gitignore/api/visualstudiocode,node,react,vercel
+# Edit at https://www.toptal.com/developers/gitignore?templates=visualstudiocode,node,react,vercel
 
 ### Node ###
 # Logs
@@ -146,10 +146,6 @@ dist
 **/*.backup.*
 **/*.back.*
 
-### React Router ###
-.react-router
-build
-
 node_modules
 
 *.sublime*
@@ -157,6 +153,9 @@ node_modules
 psd
 thumb
 sketch
+
+### Vercel ###
+/.vercel
 
 ### VisualStudioCode ###
 .vscode/*
@@ -177,6 +176,8 @@ sketch
 .history
 .ionide
 
+# End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,node,react,vercel
+
 ### Vitest ###
 .vitest-attachments/
 tests/**/__screenshots__/
@@ -185,7 +186,20 @@ tests/**/__screenshots__/
 public/sw*
 public/swe-worker*
 
-### Vercel ###
-.vercel
+### React Router ###
+.react-router
+build
 
-# End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,node,react
+## AI
+/.agents
+/.claude
+/.codex
+/.cursor
+/.github/skills
+/.github/copilot-instructions.md
+/.grok
+/.mcp.json
+/AGENTS.md
+/boost.json
+/CODEX.md
+/CLAUDE.md
