@@ -181,6 +181,7 @@ sketch
 ### Vitest ###
 .vitest-attachments/
 tests/**/__screenshots__/
+/.vitest/
 
 ### Serwist ###
 public/sw*
@@ -203,3 +204,4 @@ build
 /boost.json
 /CODEX.md
 /CLAUDE.md
+skills-*
