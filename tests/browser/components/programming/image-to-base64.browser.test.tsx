@@ -64,7 +64,7 @@ describe('ImageToBase64', () => {
             const imageFile = new File([PNG_BYTES], 'pixel.png', { type: 'image/png' });
             await uploadFile(screen, imageFile);
 
-            await expect.element(screen.getByText('image/png')).toBeInTheDocument();
+            await expect.element(screen.getByText('Type: image/png')).toBeInTheDocument();
         });
     });
 });

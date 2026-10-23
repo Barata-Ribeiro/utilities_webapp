@@ -12,6 +12,7 @@ const mockNavigator = {
 
 afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
 });
 
 describe('Home route', () => {
@@ -62,11 +63,7 @@ describe('Home route', () => {
 
 describe('SystemInfoClient', () => {
     test('renders system info card with IP and browser', async () => {
-        const originalNavigator = globalThis.navigator;
-        Object.defineProperty(globalThis, 'navigator', {
-            value: mockNavigator,
-            configurable: true,
-        });
+        vi.stubGlobal('navigator', mockNavigator);
 
         vi.stubGlobal(
             'fetch',
@@ -86,12 +83,7 @@ describe('SystemInfoClient', () => {
         await expect.element(screen.getByTestId('system-info-title')).toHaveTextContent('System Info');
         await expect.element(screen.getByTestId('system-info-ip')).toHaveTextContent('127.0.0.1');
         await expect.element(screen.getByTestId('system-info-browser')).toHaveTextContent('Chrome');
-        await expect.element(screen.getByTestId('system-info-os')).toHaveTextContent('Windows');
-
-        Object.defineProperty(globalThis, 'navigator', {
-            value: originalNavigator,
-            configurable: true,
-        });
+        await expect.element(screen.getByTestId('system-info-os')).toHaveTextContent('Windows NT');
     });
 
     test('renders empty IP when fetch fails', async () => {
@@ -147,6 +139,6 @@ describe('ChuckNorrisJokesClient', () => {
         const Stub = createRoutesStub([{ path: '/', Component: ChuckNorrisJokesClient }]);
         const screen = await render(<Stub initialEntries={['/']} />);
 
-        await expect.element(screen.getByRole('alert')).toHaveTextContent('Failed to load jokes. Please try again.');
+        await expect.element(screen.getByRole('alert')).toMatchTextContent('Failed to load jokes. Please try again.');
     });
 });

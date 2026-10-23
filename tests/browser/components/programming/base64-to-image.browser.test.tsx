@@ -43,7 +43,7 @@ describe('Base64ToImage', () => {
             const screen = await renderWithRouter();
             await screen.getByLabelText('Base64 String').fill('not-valid-base64!!!');
             await screen.getByRole('button', { name: /parse/i }).click();
-            await expect.element(screen.getByRole('alert')).toHaveTextContent('not valid Base64');
+            await expect.element(screen.getByRole('alert')).toMatchTextContent('not valid Base64');
         });
     });
 

@@ -12,6 +12,7 @@ describe('CharCounter', () => {
     test.each([['hello'], ['hello world'], ['123'], ['']])('accepts input "%s"', async (text) => {
         const screen = await render(<CharCounter />);
         const textarea = screen.getByPlaceholder('Type or paste your text here...');
+        await textarea.click();
         await textarea.fill(text);
         await expect.element(textarea).toHaveValue(text);
     });
@@ -19,8 +20,10 @@ describe('CharCounter', () => {
     test('updates value when text changes', async () => {
         const screen = await render(<CharCounter />);
         const textarea = screen.getByPlaceholder('Type or paste your text here...');
+        await textarea.click();
         await textarea.fill('first');
         await expect.element(textarea).toHaveValue('first');
+        await textarea.click();
         await textarea.fill('second');
         await expect.element(textarea).toHaveValue('second');
     });
@@ -28,6 +31,7 @@ describe('CharCounter', () => {
     test('displays correct character count', async () => {
         const screen = await render(<CharCounter />);
         const textarea = screen.getByPlaceholder('Type or paste your text here...');
+        await textarea.click();
         await textarea.fill('hello');
 
         const charBadges = screen.getByText(/^\d+$/);
@@ -38,6 +42,7 @@ describe('CharCounter', () => {
     test('displays correct word count', async () => {
         const screen = await render(<CharCounter />);
         const textarea = screen.getByPlaceholder('Type or paste your text here...');
+        await textarea.click();
         await textarea.fill('hello world test');
 
         // Should have word count displayed
@@ -48,6 +53,7 @@ describe('CharCounter', () => {
     test('counts lines correctly', async () => {
         const screen = await render(<CharCounter />);
         const textarea = screen.getByPlaceholder('Type or paste your text here...');
+        await textarea.click();
         await textarea.fill('line1\nline2\nline3');
 
         const lineLabel = screen.getByText('Lines');
@@ -57,6 +63,7 @@ describe('CharCounter', () => {
     test('handles empty input', async () => {
         const screen = await render(<CharCounter />);
         const textarea = screen.getByPlaceholder('Type or paste your text here...');
+        await textarea.click();
         await textarea.fill('');
 
         await expect.element(textarea).toHaveValue('');
@@ -67,6 +74,7 @@ describe('CharCounter', () => {
         const textarea = screen.getByPlaceholder('Type or paste your text here...');
         const multilineText = 'first line\nsecond line';
 
+        await textarea.click();
         await textarea.fill(multilineText);
         await expect.element(textarea).toHaveValue(multilineText);
     });
@@ -78,6 +86,7 @@ describe('CharCounter', () => {
     ])('counts characters correctly for "%s"', async (text) => {
         const screen = await render(<CharCounter />);
         const textarea = screen.getByPlaceholder('Type or paste your text here...');
+        await textarea.click();
         await textarea.fill(text);
 
         // Verify text was entered
@@ -92,10 +101,12 @@ describe('CharCounter', () => {
         await expect.element(textarea).toHaveValue('');
 
         // Add text
+        await textarea.click();
         await textarea.fill('test');
         await expect.element(textarea).toHaveValue('test');
 
         // Modify text
+        await textarea.click();
         await textarea.fill('testing');
         await expect.element(textarea).toHaveValue('testing');
     });

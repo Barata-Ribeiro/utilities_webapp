@@ -17,7 +17,7 @@ describe('Base64TextDecode', () => {
             const screen = await render(<Base64TextDecode />);
             await screen.getByLabelText('Text').fill('not-valid-base64!!!');
             await screen.getByRole('button', { name: /decode/i }).click();
-            await expect.element(screen.getByRole('alert')).toHaveTextContent('not valid Base64');
+            await expect.element(screen.getByRole('alert')).toMatchTextContent('not valid Base64');
         });
     });
 

@@ -33,6 +33,7 @@ describe('TextToSpeech', () => {
     test('accepts text input with minimum required length', async () => {
         const screen = await render(<TextToSpeech />);
         const textarea = screen.getByPlaceholder('e.g. "Hello, how are you today?"');
+        await textarea.click();
         await textarea.fill('Hello world test');
         await expect.element(textarea).toHaveValue('Hello world test');
     });
@@ -42,6 +43,7 @@ describe('TextToSpeech', () => {
         async (text) => {
             const screen = await render(<TextToSpeech />);
             const textarea = screen.getByPlaceholder('e.g. "Hello, how are you today?"');
+            await textarea.click();
             await textarea.fill(text);
             await expect.element(textarea).toHaveValue(text);
         },
@@ -52,6 +54,7 @@ describe('TextToSpeech', () => {
         const textarea = screen.getByPlaceholder('e.g. "Hello, how are you today?"');
         const playButton = screen.getByRole('button', { name: 'Play Text to Speech' });
 
+        await textarea.click();
         await textarea.fill('short');
         await expect.element(playButton).toBeDisabled();
     });
@@ -59,6 +62,7 @@ describe('TextToSpeech', () => {
     test('shows validation error when text is too short', async () => {
         const screen = await render(<TextToSpeech />);
         const textarea = screen.getByPlaceholder('e.g. "Hello, how are you today?"');
+        await textarea.click();
         await textarea.fill('short');
 
         // Text too short should show validation error when submitting
@@ -79,6 +83,7 @@ describe('TextToSpeech', () => {
         const textarea = screen.getByPlaceholder('e.g. "Hello, how are you today?"');
         const playButton = screen.getByRole('button', { name: 'Play Text to Speech' });
 
+        await textarea.click();
         await textarea.fill('This is a valid text for testing');
         // After filling, button should become enabled
         await expect.element(playButton).not.toBeDisabled();
@@ -89,6 +94,7 @@ describe('TextToSpeech', () => {
         const textarea = screen.getByPlaceholder('e.g. "Hello, how are you today?"');
         const resetButton = screen.getByRole('button', { name: 'Reset Form' });
 
+        await textarea.click();
         await textarea.fill('Some text here');
         await resetButton.click();
         await expect.element(textarea).toHaveValue('');
