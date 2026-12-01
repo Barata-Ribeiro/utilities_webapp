@@ -33,6 +33,7 @@ export default defineConfig(({ mode }) => {
                 functions: ['clsx', 'cn', 'cva'],
             },
             ignorePatterns: [
+                'public/',
                 'node_modules/',
                 'coverage/',
                 '.pnpm-store/',
