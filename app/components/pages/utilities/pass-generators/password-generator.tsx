@@ -122,7 +122,7 @@ export default function PasswordGenerator() {
                     Refresh
                 </Button>
 
-                <ButtonClipboard size="default" variant="outline" content={password} />
+                <ButtonClipboard size="default" variant="outline" content={password ?? ''} />
             </CardFooter>
         </Card>
     );

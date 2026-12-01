@@ -74,7 +74,7 @@ export default function Base64TextDecode() {
                                 Reset
                             </Button>
 
-                            <ButtonClipboard size="default" variant="outline" content={result} />
+                            <ButtonClipboard size="default" variant="outline" content={result ?? ''} />
                         </div>
                     </div>
                 </form>

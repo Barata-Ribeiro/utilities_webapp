@@ -65,6 +65,7 @@ export function useInterval(
     }, []);
 
     useEffect(() => {
+        // oxlint-disable-next-line no-unused-expressions
         active && start();
         return stop;
     }, [active, interval]);

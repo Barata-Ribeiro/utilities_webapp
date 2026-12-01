@@ -301,7 +301,7 @@ export default function UrlSlugGenerator() {
                             Reset
                         </Button>
 
-                        <ButtonClipboard size="default" variant="outline" content={result} />
+                        <ButtonClipboard size="default" variant="outline" content={result ?? ''} />
                     </div>
                 </div>
             </form>
