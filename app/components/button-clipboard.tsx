@@ -39,7 +39,7 @@ export default function ButtonClipboard({
                 )}
             >
                 <ClipboardIcon aria-hidden size={16} />{' '}
-                {size === 'icon' ? <span className="sr-only">Copy</span> : 'Copy'}
+                {size?.startsWith('icon') ? <span className="sr-only">Copy</span> : 'Copy'}
             </span>
 
             <span
@@ -50,7 +50,7 @@ export default function ButtonClipboard({
                 )}
             >
                 <ClipboardCheckIcon aria-hidden size={16} />{' '}
-                {size === 'icon' ? <span className="sr-only">Copied</span> : 'Copied'}
+                {size?.startsWith('icon') ? <span className="sr-only">Copied</span> : 'Copied'}
             </span>
 
             <output className="sr-only" aria-live="polite" aria-atomic="true">
