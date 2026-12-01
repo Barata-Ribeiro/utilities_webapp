@@ -1,25 +1,28 @@
 import { ClipboardCheckIcon, ClipboardIcon } from 'lucide-react';
+import { ComponentProps } from 'react';
 import { Button } from '~/components/ui/button';
 import { useCopyToClipboard } from '~/hooks/use-coby-to-clipboard';
 import { cn } from '~/lib/utils';
+import { InputGroupButton } from './ui/input-group';
 
-interface ButtonClipboardProps {
+type ButtonClipboardProps = {
     content: string | null;
-    variant: 'default' | 'link' | 'destructive' | 'outline' | 'secondary' | 'ghost' | null | undefined;
-    size: 'default' | 'sm' | 'lg' | 'icon' | null | undefined;
-}
+    isInGroup?: boolean;
+} & (ComponentProps<typeof Button> | ComponentProps<typeof InputGroupButton>);
 
 export default function ButtonClipboard({
     content,
     variant = 'outline',
     size = 'default',
+    isInGroup = false,
 }: Readonly<ButtonClipboardProps>) {
     const [copy, isCopied] = useCopyToClipboard();
-
     const extraStyles = cn`relative overflow-hidden`;
 
+    const Comp = (isInGroup ? InputGroupButton : Button) as typeof Button;
+
     return (
-        <Button
+        <Comp
             type="button"
             className={cn(isCopied && 'pointer-events-none', extraStyles)}
             size={size}
@@ -53,6 +56,6 @@ export default function ButtonClipboard({
             <output className="sr-only" aria-live="polite" aria-atomic="true">
                 {isCopied ? 'Copied' : 'Copy'}
             </output>
-        </Button>
+        </Comp>
     );
 }
