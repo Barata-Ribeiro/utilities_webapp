@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import ButtonClipboard from '~/components/button-clipboard';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '~/components/ui/card';
 import {
     Combobox,
@@ -11,64 +12,74 @@ import {
     ComboboxLabel,
     ComboboxList,
 } from '~/components/ui/combobox';
-import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { Field, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '~/components/ui/input-group';
+import { useInterval } from '~/hooks/use-interval';
+import { formatDate, parseDateString } from '~/lib/date-formats';
 import { getTimezoneOffset } from '~/lib/utils';
 
-type LocaleIsoDateFormats = {
-    jsLocaleDateString: string;
-    ISO8601: string;
-    ISO9075: string;
-    RFC3339: string;
-    RFC7231: string;
-    unixTimestamp: string;
-    timestamp: string;
-    utcFormat: string;
-    mongoObjectID: string;
-    excelDateAndTime: string;
-};
-type Timezone = { value: string; label: string; offset: string };
+type Timezone = { value: string; label: string };
 type TimezoneGroup = { value: string; label: string; items: Timezone[] };
 
-const initialState = {
-    jsLocaleDateString: '',
-    ISO8601: '',
-    ISO9075: '',
-    RFC3339: '',
-    RFC7231: '',
-    unixTimestamp: '',
-    timestamp: '',
-    utcFormat: '',
-    mongoObjectID: '',
-    excelDateAndTime: '',
-};
+function currentSecond() {
+    const date = new Date();
+    date.setUTCMilliseconds(0);
+    return date;
+}
 
 export default function DateConverter() {
-    const [result, setResult] = useState<LocaleIsoDateFormats>(initialState);
-    const [timezones] = useState<TimezoneGroup[]>(generateTimezoneOptions());
-    const [selectedTimezone, setSelectedTimezone] = useState<Timezone | null>(getDefaultTimezone(timezones));
+    const id = useId();
+    const [clock, setClock] = useState<Date | null>(null);
+    const [input, setInput] = useState<{ value: string; parsed: ReturnType<typeof parseDateString> }>({
+        value: '',
+        parsed: null,
+    });
+    const [timezones, setTimezones] = useState<TimezoneGroup[]>([]);
+    const [selectedTimezone, setSelectedTimezone] = useState<Timezone | null>(null);
+    const { start, stop } = useInterval(() => setClock(currentSecond()), 1000, { autoInvoke: true });
+
+    useEffect(() => {
+        const machineTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const options = generateTimezoneOptions(machineTimezone);
+        const selected = options.flatMap((group) => group.items).find((item) => item.value === machineTimezone);
+        setTimezones(options);
+        setSelectedTimezone(selected ?? null);
+        setClock(currentSecond());
+    }, []);
+
+    const timezone = selectedTimezone?.value ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const date = input.value ? input.parsed?.date : clock;
+    const result = date ? formatDate(date, timezone) : null;
+    const invalid = Boolean(input.value && !result);
+
+    function handleDateChange(value: string) {
+        if (value) {
+            stop();
+        } else {
+            setClock(currentSecond());
+            start();
+        }
+        setInput({ value, parsed: value ? parseDateString(value, timezone) : null });
+    }
 
     return (
         <div className="mx-auto w-full max-w-lg">
             <Card>
                 <CardHeader>
-                    <CardTitle>Date Converter</CardTitle>
-                    <CardDescription>Convert dates to different formats using the selected timezone.</CardDescription>
+                    <CardTitle>Date-time Converter</CardTitle>
+                    <CardDescription>
+                        Convert date and time into different formats using the selected timezone.
+                    </CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Field>
-                        <FieldLabel htmlFor="timezone">Timezone</FieldLabel>
+                        <FieldLabel htmlFor={`${id}-timezone`}>Timezone</FieldLabel>
                         <Combobox
-                            id="timezone"
+                            id={`${id}-timezone`}
                             items={timezones}
-                            defaultValue={selectedTimezone}
+                            value={selectedTimezone}
                             itemToStringLabel={(item: Timezone) => item.label}
-                            onInputValueChange={(value) => {
-                                const selected = timezones
-                                    .flatMap((group) => group.items)
-                                    .find((item) => item.label.toLowerCase() === value.toLowerCase());
-                                setSelectedTimezone(selected || null);
-                            }}
+                            onValueChange={setSelectedTimezone}
                         >
                             <ComboboxInput aria-label="Timezone" placeholder="Select a timezone" />
                             <ComboboxContent>
@@ -90,34 +101,54 @@ export default function DateConverter() {
                             </ComboboxContent>
                         </Combobox>
                     </Field>
-                    <Field>
-                        <FieldLabel htmlFor="date">Date String</FieldLabel>
+                    <Field data-invalid={invalid || undefined}>
+                        <FieldLabel htmlFor={`${id}-date`}>Date String</FieldLabel>
                         <InputGroup>
-                            <InputGroupInput id="date" placeholder="Type your date string here..." />
-                            <InputGroupAddon align="inline-end">[string type here]</InputGroupAddon>
+                            <InputGroupInput
+                                id={`${id}-date`}
+                                placeholder="Type your date string here..."
+                                value={input.value}
+                                onChange={(event) => handleDateChange(event.target.value)}
+                                aria-invalid={invalid}
+                                aria-describedby={invalid ? `${id}-date-error` : undefined}
+                            />
+                            <InputGroupAddon align="inline-end">{result && input.parsed?.format}</InputGroupAddon>
                         </InputGroup>
+                        {invalid && <FieldError id={`${id}-date-error`}>Please enter a valid date string.</FieldError>}
                     </Field>
                 </CardContent>
 
-                <CardFooter className="grid border-t pt-4"></CardFooter>
+                <CardFooter className="border-t pt-4">
+                    {result ? (
+                        <FieldGroup className="gap-3">
+                            {Object.entries(result).map(([label, value], index) => (
+                                <Field key={label} className="gap-1">
+                                    <FieldLabel htmlFor={`${id}-result-${index}`}>{label}</FieldLabel>
+                                    <InputGroup>
+                                        <InputGroupInput
+                                            id={`${id}-result-${index}`}
+                                            value={value}
+                                            placeholder="Unavailable for this date"
+                                            readOnly
+                                        />
+                                        <InputGroupAddon align="inline-end">
+                                            <ButtonClipboard size="icon-xs" variant="ghost" content={value} isInGroup />
+                                        </InputGroupAddon>
+                                    </InputGroup>
+                                </Field>
+                            ))}
+                        </FieldGroup>
+                    ) : (
+                        <p className="text-sm text-muted-foreground">No result available.</p>
+                    )}
+                </CardFooter>
             </Card>
         </div>
     );
 }
-function getDefaultTimezone(timezones: TimezoneGroup[]): Timezone | null {
-    const defaultTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-    for (const group of timezones) {
-        const found = group.items.find((item) => item.value === defaultTimezone);
-        if (found) return found;
-    }
-
-    return null;
-}
-
-function generateTimezoneOptions(): TimezoneGroup[] {
+function generateTimezoneOptions(machineTimezone: string): TimezoneGroup[] {
     const now = new Date();
-    const supportedTimeZones = Intl.supportedValuesOf('timeZone');
+    const supportedTimeZones = [...new Set(['UTC', ...Intl.supportedValuesOf('timeZone'), machineTimezone])];
 
     const groups = Object.groupBy(supportedTimeZones, (timeZone) =>
         timeZone.includes('/') ? (timeZone.split('/')[0] ?? 'Other') : 'Other',
@@ -133,7 +164,7 @@ function generateTimezoneOptions(): TimezoneGroup[] {
                 ' ',
             );
 
-            return { value: timeZone, label: `(${offset}) ${city}`, offset };
+            return { value: timeZone, label: `(${offset}) ${city}` };
         }),
     }));
 }
