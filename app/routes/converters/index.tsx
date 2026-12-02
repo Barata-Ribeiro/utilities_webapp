@@ -10,6 +10,11 @@ const CONVERTERS = [
         description: 'Convert between different data storage units (bytes, KB, MB, GB, TB, etc.) easily.',
     },
     {
+        title: 'Date Converter',
+        href: '/converters/date',
+        description: 'Convert between different date formats with ease.',
+    },
+    {
         title: 'Length Converter',
         href: '/converters/length',
         description: 'Convert between various length units (meters, kilometers, miles, feet, inches, etc.).',

@@ -1,14 +1,27 @@
 {
     "workbench.settings.editor": "json",
     "workbench.settings.openDefaultSettings": true,
+
     "editor.formatOnSave": true,
     "editor.codeActionsOnSave": {
         "source.organizeImports": "explicit",
         "source.fixAll.eslint": "explicit",
         "source.fixAll.oxc": "explicit"
     },
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSaveMode": "file",
+
     "css.lint.unknownAtRules": "ignore",
     "css.customData": [".vscode/tailwind.json"],
+
+    "[javascript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+    "[javascriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+    "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+    "[typescriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+
+    "oxc.disableNestedConfig": true,
+    "oxc.fmt.disableNestedConfig": true,
+
     "tailwindCSS.classAttributes": ["class", "className", "ngClass", "class:list", ".*Styles*"],
     "tailwindCSS.experimental.classRegex": [
         "(?:enter|leave)(?:From|To)?=\\s*(?:\"|'|{`)([^(?:\"|'|`})]*)",
@@ -24,15 +37,5 @@
             "(?:\\b(?:const|let|var)\\s+)?[\\w$_]*(?:[Ss]tyles|[Cc]lasses|[Cc]lassnames)[\\w\\d]*\\s*=\\s*{([\\s\\S]*?)}",
             "\\s?[\\w].*:\\s*?[\"'`]([^\"'`]*).*?,?\\s?"
         ]
-    ],
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "[javascriptreact]": {
-        "editor.defaultFormatter": "oxc.oxc-vscode"
-    },
-    "[typescriptreact]": {
-        "editor.defaultFormatter": "oxc.oxc-vscode"
-    },
-    "oxc.disableNestedConfig": true,
-    "oxc.fmt.disableNestedConfig": true,
-    "editor.formatOnSaveMode": "file"
+    ]
 }

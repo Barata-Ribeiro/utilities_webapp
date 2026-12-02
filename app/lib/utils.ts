@@ -56,3 +56,13 @@ export function secureRandomInt(maxExclusive: number) {
         }
     }
 }
+
+export function getTimezoneOffset(timeZone: string, date = new Date()): string {
+    return new Intl.DateTimeFormat('en-US', {
+        timeZone,
+        timeZoneName: 'longOffset',
+    })
+        .formatToParts(date)
+        .find((part) => part.type === 'timeZoneName')!
+        .value.replace('GMT', 'UTC');
+}

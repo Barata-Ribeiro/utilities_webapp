@@ -23,6 +23,7 @@ export const URLS = {
 
     converters: [
         { title: 'Bytes', url: '/converters/bytes' },
+        { title: 'Date', url: '/converters/date' },
         { title: 'Length', url: '/converters/length' },
         { title: 'Mass', url: '/converters/mass' },
         { title: 'Speed', url: '/converters/speed' },

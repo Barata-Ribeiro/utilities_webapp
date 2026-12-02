@@ -15,6 +15,7 @@ export default [
     ...prefix('/converters', [
         index('routes/converters/index.tsx'),
         route('/bytes', 'routes/converters/bytes.tsx'),
+        route('/date', 'routes/converters/date.tsx'),
         route('/length', 'routes/converters/length.tsx'),
         route('/mass', 'routes/converters/mass.tsx'),
         route('/speed', 'routes/converters/speed.tsx'),
