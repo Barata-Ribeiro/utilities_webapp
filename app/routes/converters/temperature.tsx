@@ -4,8 +4,21 @@ import { Metadata } from '~/types/metadata';
 
 export const METADATA: Metadata = {
     title: 'Temperature Converter',
-    description: 'A simple temperature converter utility. Convert between Celsius, Fahrenheit, and Kelvin.',
-    keywords: ['temperature converter', 'celsius', 'fahrenheit', 'kelvin', 'convert temperature', 'units', 'utilities'],
+    description: 'Convert between Celsius, Fahrenheit, Kelvin, Rankine, Delisle, Newton, Réaumur, and Rømer.',
+    keywords: [
+        'temperature converter',
+        'celsius',
+        'fahrenheit',
+        'kelvin',
+        'rankine',
+        'delisle',
+        'newton',
+        'réaumur',
+        'rømer',
+        'convert temperature',
+        'units',
+        'utilities',
+    ],
 };
 
 export default function Page() {
@@ -15,8 +28,8 @@ export default function Page() {
             <article className="rounded-md bg-card p-6 shadow">
                 <h1 className="font-serif text-xl">Temperature Converter</h1>
                 <p className="mt-2 text-sm text-muted-foreground">
-                    Easily convert temperatures between Celsius, Fahrenheit, and Kelvin. Perfect for cooking, science,
-                    and everyday use.
+                    Convert temperatures between Celsius, Fahrenheit, Kelvin, Rankine, Delisle, Newton, Réaumur, and
+                    Rømer.
                 </p>
 
                 <section className="mt-4">
@@ -31,6 +44,22 @@ export default function Page() {
                         </li>
                         <li>
                             <strong>Kelvin (K)</strong>: The SI unit of temperature, used in scientific contexts.
+                        </li>
+                        <li>
+                            <strong>Rankine (°R)</strong>: A temperature scale used in engineering, primarily in the
+                            United States.
+                        </li>
+                        <li>
+                            <strong>Delisle (°De)</strong>: A temperature scale used historically, primarily in Russia.
+                        </li>
+                        <li>
+                            <strong>Newton (°N)</strong>: A temperature scale devised by Isaac Newton.
+                        </li>
+                        <li>
+                            <strong>Réaumur (°Re)</strong>: A temperature scale used historically in Europe.
+                        </li>
+                        <li>
+                            <strong>Rømer (°Rø)</strong>: A temperature scale devised by Ole Rømer.
                         </li>
                     </ul>
                 </section>
