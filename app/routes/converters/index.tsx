@@ -33,7 +33,7 @@ const CONVERTERS = [
     {
         title: 'Temperature Converter',
         href: '/converters/temperature',
-        description: 'Convert between temperature scales (Celsius, Fahrenheit, Kelvin) quickly and easily.',
+        description: 'Convert between eight temperature scales, including Celsius, Fahrenheit, and Kelvin.',
     },
     {
         title: 'Time Converter',

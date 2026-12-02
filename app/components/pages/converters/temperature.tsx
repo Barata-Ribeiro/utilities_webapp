@@ -1,111 +1,114 @@
-import { ChangeEvent, useState } from 'react';
-import { Field, FieldLabel } from '~/components/ui/field';
-import { Input } from '~/components/ui/input';
+import { useId, useState } from 'react';
+import { Field, FieldGroup, FieldLabel } from '~/components/ui/field';
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from '~/components/ui/input-group';
+
+const scales = [
+    {
+        name: 'Fahrenheit',
+        symbol: 'ºF',
+        placeholder: '-459.67',
+        fromCelsius: (celsius: number) => celsius * (9 / 5) + 32,
+        toCelsius: (fahrenheit: number) => (fahrenheit - 32) * (5 / 9),
+    },
+    {
+        name: 'Celsius',
+        symbol: 'ºC',
+        placeholder: '-273.15',
+        fromCelsius: (celsius: number) => celsius,
+        toCelsius: (celsius: number) => celsius,
+    },
+    {
+        name: 'Kelvin',
+        symbol: 'K',
+        placeholder: '0',
+        fromCelsius: (celsius: number) => celsius + 273.15,
+        toCelsius: (kelvin: number) => kelvin - 273.15,
+    },
+    {
+        name: 'Rankine',
+        symbol: 'ºR',
+        placeholder: '0',
+        fromCelsius: (celsius: number) => (celsius + 273.15) * (9 / 5),
+        toCelsius: (rankine: number) => rankine * (5 / 9) - 273.15,
+    },
+    {
+        name: 'Delisle',
+        symbol: 'ºDe',
+        placeholder: '559.72',
+        fromCelsius: (celsius: number) => (100 - celsius) * (3 / 2),
+        toCelsius: (delisle: number) => 100 - delisle * (2 / 3),
+    },
+    {
+        name: 'Newton',
+        symbol: 'ºN',
+        placeholder: '-90.14',
+        fromCelsius: (celsius: number) => celsius * (33 / 100),
+        toCelsius: (newton: number) => newton * (100 / 33),
+    },
+    {
+        name: 'Réaumur',
+        symbol: 'ºRé',
+        placeholder: '-218.52',
+        fromCelsius: (celsius: number) => celsius * (4 / 5),
+        toCelsius: (reaumur: number) => reaumur * (5 / 4),
+    },
+    {
+        name: 'Rømer',
+        symbol: 'ºRø',
+        placeholder: '-135.91',
+        fromCelsius: (celsius: number) => celsius * (21 / 40) + 7.5,
+        toCelsius: (romer: number) => (romer - 7.5) * (40 / 21),
+    },
+];
+
+type Scale = (typeof scales)[number];
 
 export default function Temperature() {
-    const [temp, setTemp] = useState({
-        fahrenheit: '',
-        celsius: '',
-        kelvin: '',
-    });
+    const id = useId();
+    const [input, setInput] = useState<{ scale: Scale; value: string }>();
+    const celsius = input?.scale.toCelsius(Number.parseFloat(input.value.replace(',', '.')));
+    const usesComma = input?.value.includes(',');
 
-    const factors = {
-        fahrenheit: {
-            celsius: (value: number) => (value - 32) * (5 / 9),
-            kelvin: (value: number) => (value - 32) * (5 / 9) + 273.15,
-        },
-        celsius: {
-            fahrenheit: (value: number) => value * (9 / 5) + 32,
-            kelvin: (value: number) => value + 273.15,
-        },
-        kelvin: {
-            fahrenheit: (value: number) => (value - 273.15) * (9 / 5) + 32,
-            celsius: (value: number) => value - 273.15,
-        },
-    } as const;
+    function getValue(scale: Scale) {
+        if (input?.scale === scale) return input.value;
+        if (celsius === undefined || Number.isNaN(celsius)) return '';
 
-    function handleChange(event: ChangeEvent<HTMLInputElement>, scale: 'fahrenheit' | 'celsius' | 'kelvin') {
-        const value = event.target.value;
-        if (!/^-?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(value) && value !== '' && value !== '-') return;
-
-        const usesComma = value.includes(',');
-        const normalized = value.replace(/,/g, '.');
-
-        let num = Number.parseFloat(normalized);
-        if (Number.isNaN(num)) num = 0;
-
-        const isValueEmpty = value === '' || value === '-';
-
-        const fmt = (n: number) => {
-            const out = n.toFixed(2);
-            return usesComma ? out.replace('.', ',') : out;
-        };
-
-        switch (scale) {
-            case 'fahrenheit':
-                setTemp((prev) => ({
-                    ...prev,
-                    fahrenheit: value,
-                    celsius: isValueEmpty ? '' : fmt(factors.fahrenheit.celsius(num)),
-                    kelvin: isValueEmpty ? '' : fmt(factors.fahrenheit.kelvin(num)),
-                }));
-                break;
-            case 'celsius':
-                setTemp((prev) => ({
-                    ...prev,
-                    celsius: value,
-                    fahrenheit: isValueEmpty ? '' : fmt(factors.celsius.fahrenheit(num)),
-                    kelvin: isValueEmpty ? '' : fmt(factors.celsius.kelvin(num)),
-                }));
-                break;
-            case 'kelvin':
-                setTemp((prev) => ({
-                    ...prev,
-                    kelvin: value,
-                    fahrenheit: isValueEmpty ? '' : fmt(factors.kelvin.fahrenheit(num)),
-                    celsius: isValueEmpty ? '' : fmt(factors.kelvin.celsius(num)),
-                }));
-                break;
-        }
+        const value = scale.fromCelsius(celsius).toFixed(2);
+        return usesComma ? value.replace('.', ',') : value;
     }
 
     return (
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
-            <Field>
-                <FieldLabel>Fahrenheit (ºF)</FieldLabel>
-                <Input
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    placeholder="32"
-                    value={temp.fahrenheit}
-                    onChange={(e) => handleChange(e, 'fahrenheit')}
-                />
-            </Field>
+        <FieldGroup className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {scales.map((scale) => {
+                const fieldId = `${id}-${scale.name}`;
+                const unitId = `${fieldId}-unit`;
 
-            <Field>
-                <FieldLabel>Celsius (ºC)</FieldLabel>
-                <Input
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    placeholder="0"
-                    value={temp.celsius}
-                    onChange={(e) => handleChange(e, 'celsius')}
-                />
-            </Field>
-
-            <Field>
-                <FieldLabel>Kelvin (K)</FieldLabel>
-                <Input
-                    type="text"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    placeholder="273.15"
-                    value={temp.kelvin}
-                    onChange={(e) => handleChange(e, 'kelvin')}
-                />
-            </Field>
-        </div>
+                return (
+                    <Field key={scale.name}>
+                        <FieldLabel htmlFor={fieldId}>{scale.name}</FieldLabel>
+                        <InputGroup>
+                            <InputGroupInput
+                                id={fieldId}
+                                aria-describedby={unitId}
+                                type="text"
+                                inputMode="decimal"
+                                autoComplete="off"
+                                placeholder={scale.placeholder}
+                                value={getValue(scale)}
+                                onChange={(event) => {
+                                    const value = event.target.value;
+                                    if (/^-?(?:\d+(?:[.,]\d*)?|[.,]\d+)?$/.test(value)) {
+                                        setInput({ scale, value });
+                                    }
+                                }}
+                            />
+                            <InputGroupAddon align="inline-end">
+                                <InputGroupText id={unitId}>{scale.symbol}</InputGroupText>
+                            </InputGroupAddon>
+                        </InputGroup>
+                    </Field>
+                );
+            })}
+        </FieldGroup>
     );
 }
