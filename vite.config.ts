@@ -7,6 +7,22 @@ import { defineConfig } from 'vite-plus';
 import { playwright } from 'vite-plus/test/browser-playwright';
 import { routesManifest } from './routes-manifest.ts';
 
+const IGNORE_PATTERNS = [
+    '.github/**',
+    '**/.agents/**',
+    '**/.claude/**',
+    '**/.cursor/**',
+    '**/.junie/**',
+    '**/vendor/**',
+    'node_modules/**',
+    'public/**',
+    'coverage/**',
+    '.pnpm-store/**',
+    'pnpm-lock.yaml',
+    'package-lock.json',
+    'yarn.lock',
+];
+
 export default defineConfig(({ mode }) => {
     const isTest = mode === 'test';
 
@@ -17,6 +33,7 @@ export default defineConfig(({ mode }) => {
         lint: {
             jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
             rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
+            ignorePatterns: IGNORE_PATTERNS,
             options: { typeAware: true, typeCheck: true },
         },
         fmt: {
@@ -32,16 +49,7 @@ export default defineConfig(({ mode }) => {
                 stylesheet: 'app/app.css',
                 functions: ['clsx', 'cn', 'cva'],
             },
-            ignorePatterns: [
-                'public/',
-                'node_modules/',
-                'coverage/',
-                '.pnpm-store/',
-                'pnpm-lock.yaml',
-                'package-lock.json',
-                'pnpm-lock.yaml',
-                'yarn.lock',
-            ],
+            ignorePatterns: IGNORE_PATTERNS,
         },
         resolve: { tsconfigPaths: true },
         ssr: {
@@ -83,6 +91,13 @@ export default defineConfig(({ mode }) => {
                     chunkFileNames: `[hash].js`,
                     assetFileNames: `[hash].[ext]`,
                     minify: true,
+                },
+                codeSplitting: {
+                    groups: [
+                        { name: 'react', test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/ },
+                        { name: 'react-router', test: /[\\/]node_modules[\\/]react-router[\\/]/ },
+                        { name: 'lodash', test: /[\\/]node_modules[\\/]lodash[\\/]/ },
+                    ],
                 },
             },
             cssCodeSplit: true,
