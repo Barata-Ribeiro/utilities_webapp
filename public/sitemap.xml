@@ -86,6 +86,10 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://utilities-webapp.vercel.app/programming/url-parser</loc>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://utilities-webapp.vercel.app/utilities</loc>
 <priority>0.85</priority>
 </url>
