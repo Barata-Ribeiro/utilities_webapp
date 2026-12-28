@@ -30,6 +30,11 @@ const programmingTools = [
         href: '/programming/text-hashing',
         description: 'Generate cryptographic hashes (MD5, SHA-1, SHA-256, etc.) for any text input.',
     },
+    {
+        title: 'URL Parser',
+        href: '/programming/url-parser',
+        description: 'Inspect and copy the parts of a URL, including each query parameter and its value.',
+    },
 ];
 
 export default function Page() {
