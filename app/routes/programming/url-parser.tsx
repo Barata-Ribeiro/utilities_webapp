@@ -20,12 +20,24 @@ export default function Page() {
                     clear the form and results.
                 </p>
 
+                <section className="mt-4">
+                    <h2 className="sr-only">How it works</h2>
+                    <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                        <li>Paste a full URL into the input field.</li>
+                        <li>Click the "Parse" button to extract its components.</li>
+                        <li>View the hostname, path, query parameters, and fragments separately.</li>
+                        <li>Use the copy button to copy any field or click "Reset" to clear the form.</li>
+                    </ul>
+                </section>
+
                 <div className="my-8 border-y py-8">
                     <UrlParser />
                 </div>
 
                 <footer className="text-xs text-muted-foreground">
-                    Parsing runs locally in your browser. Passwords and tokens in the URL are visible on screen.
+                    Tip: Ensure the URL you paste is complete, including the protocol (e.g., https://), for accurate
+                    parsing. Parsing runs locally in your browser. Passwords and tokens in the URL are visible on
+                    screen.
                 </footer>
             </article>
         </>
