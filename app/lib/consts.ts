@@ -45,6 +45,7 @@ export const URLS = {
         { title: 'Base64 to Image', url: '/programming/base64-to-image' },
         { title: 'Image to Base64', url: '/programming/image-to-base64' },
         { title: 'Text Hashing', url: '/programming/text-hashing' },
+        { title: 'URL Parser', url: '/programming/url-parser' },
     ],
 } as const;
 

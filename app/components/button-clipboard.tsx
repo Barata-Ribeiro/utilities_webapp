@@ -15,6 +15,7 @@ export default function ButtonClipboard({
     variant = 'outline',
     size = 'default',
     isInGroup = false,
+    'aria-label': label = 'Copy output to clipboard',
 }: Readonly<ButtonClipboardProps>) {
     const [copy, isCopied] = useCopyToClipboard();
     const extraStyles = cn`relative overflow-hidden`;
@@ -29,7 +30,7 @@ export default function ButtonClipboard({
             variant={variant}
             disabled={!content}
             onClick={() => content && copy(content)}
-            aria-label={isCopied ? 'Copied to clipboard' : 'Copy output to clipboard'}
+            aria-label={isCopied ? 'Copied to clipboard' : label}
         >
             <span
                 aria-hidden={isCopied}
