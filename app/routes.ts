@@ -28,6 +28,7 @@ export default [
         route('/base64-to-image', 'routes/programming/base64-to-image.tsx'),
         route('/image-to-base64', 'routes/programming/image-to-base64.tsx'),
         route('/text-hashing', 'routes/programming/text-hashing.tsx'),
+        route('/url-parser', 'routes/programming/url-parser.tsx'),
     ]),
     ...prefix('/utilities', [
         index('routes/utilities/index.tsx'),
