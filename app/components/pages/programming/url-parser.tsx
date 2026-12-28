@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { SubmitEvent, useId, useRef, useState } from 'react';
 import { z } from 'zod/v4';
 import ButtonClipboard from '~/components/button-clipboard';
 import { Button } from '~/components/ui/button';
@@ -8,8 +8,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea } from
 
 const UrlSchema = z.url('Enter a valid URL including the protocol.').transform((input) => {
     const url = new URL(input);
-    // URL drops default ports and adds a root path even when the user omitted it.
-    const authority = input.match(/^[^:]+:\/\/[^/?#]*/)?.[0];
+    const authority = new RegExp(/^[^:]+:\/\/[^/?#]*/).exec(input)?.[0];
 
     return {
         fields: {
@@ -55,17 +54,18 @@ export default function UrlParser() {
     const [result, setResult] = useState<ReturnType<typeof UrlSchema.safeParse>>();
     const error = result?.error?.issues[0]?.message;
 
+    function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setResult(UrlSchema.safeParse(input.current?.value));
+    }
+
+    function handleReset() {
+        setResult(undefined);
+    }
+
     return (
         <div className="mx-auto w-full max-w-xl space-y-6 max-sm:pr-5">
-            <form
-                noValidate
-                className="space-y-4"
-                onSubmit={(event) => {
-                    event.preventDefault();
-                    setResult(UrlSchema.safeParse(input.current?.value));
-                }}
-                onReset={() => setResult(undefined)}
-            >
+            <form noValidate className="space-y-4" onSubmit={handleSubmit} onReset={handleReset}>
                 <Field data-invalid={!!error}>
                     <FieldLabel htmlFor={id}>URL</FieldLabel>
                     <Input
@@ -78,7 +78,7 @@ export default function UrlParser() {
                         placeholder="https://example.com/search?q=hello"
                         aria-invalid={!!error}
                         aria-describedby={error ? `${id}-error` : undefined}
-                        onChange={() => setResult(undefined)}
+                        onChange={handleReset}
                     />
                     {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
                 </Field>
@@ -97,10 +97,11 @@ export default function UrlParser() {
                             value ? <ResultField key={label} label={label} value={value} /> : null,
                         )}
                     </div>
+
                     {result.data.search && <ResultField label="Params" value={result.data.search} />}
                     {result.data.params.map(([key, value], index) => (
                         <FieldSet
-                            key={index}
+                            key={`${key}-${index}`}
                             aria-label={`Parameter ${index + 1}`}
                             className="grid min-w-0 grid-cols-2 gap-4"
                         >
